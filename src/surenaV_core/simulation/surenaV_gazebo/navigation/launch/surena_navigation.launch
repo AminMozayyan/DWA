@@ -1,0 +1,58 @@
+<launch>
+
+  <include file="$(find surenaV_gazebo)/launch/surenaV_gazebo.launch" />
+
+  <!-- Arguments -->
+  <arg name="map_file" default="$(find surenaV_gazebo)/map/map_6.yaml"/>
+  <arg name="open_rviz" default="true"/>
+  <arg name="move_forward_only" default="false"/>
+  <arg name="gui" default="true" />
+  
+  <arg name="initial_x" default="0.0" />
+  <arg name="initial_y" default="0.0" />
+  <arg name="initial_th" default="0.0" />
+  <param name="use_sim_time" value="true"/>
+
+  <param name="use_gui" value="$(arg gui)" />
+
+  <!-- Depth Image to Laser Scan -->
+  <node name="depthimage_to_laserscan" pkg="depthimage_to_laserscan" type="depthimage_to_laserscan" args="">
+    <remap from="image"       to="/camera/depth/image_raw"/>
+    <remap from="camera_info" to="/camera/camera_info"/> 
+    <param name="scan_height"     type="int"    value="5"/>
+    <param name="output_frame_id" type="str"    value="camera_link"/>
+  </node>
+
+  <!-- Map server -->
+  <node pkg="map_server" name="map_server" type="map_server" args="$(arg map_file)"/>
+  
+  <!-- AMCL -->
+  <include file="$(find surenaV_gazebo)/navigation/launch/amcl_surena.launch">
+    <arg name="initial_pose_x" value="$(arg initial_x)"/>
+    <arg name="initial_pose_y" value="$(arg initial_y)"/>
+    <arg name="initial_pose_a" value="$(arg initial_th)"/>
+  </include>
+
+  <!-- move_base -->
+  <include file="$(find surenaV_gazebo)/navigation/launch/move_base_surena.launch" />
+  
+  <!-- <node pkg="tf" type="static_transform_publisher" name="odom_init" args="0 0 0 0 0 0 odom base_link 10"/> -->
+
+  <!-- rviz -->
+  <group if="$(arg open_rviz)"> 
+    <arg name="model" />
+    <param name="robot_description" textfile="$(find surenaV_description)/urdf/surenaV.urdf" />
+    <node name="joint_state_publisher_gui" pkg="joint_state_publisher_gui" type="joint_state_publisher_gui" />
+    <!-- <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher" /> -->
+    <node name="rviz" pkg="rviz" type="rviz" required="true"
+          args="-d $(find surenaV_gazebo)/rviz/surena_navigation.rviz"/>
+  </group>
+
+  <node name="robot_manager_node" pkg="robot_manager" type="robot_manager_node" output="screen" />
+
+  <node name="cmdvel_to_walk_service_node" pkg="surenaV_gazebo" type="cmdvel_to_walk_service_node" output="screen" />
+
+  <node name="gazebo_tf_publisher_node" pkg="surenaV_gazebo" type="gazebo_tf_publisher_node" output="screen" />
+
+
+</launch>

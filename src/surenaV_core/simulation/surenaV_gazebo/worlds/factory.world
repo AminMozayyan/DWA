@@ -1,0 +1,154 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+
+<world name="factory_world">
+
+<physics type="ode">
+  <gravity>0 0 -9.81</gravity>
+  <real_time_update_rate>1000</real_time_update_rate>
+  <max_step_size>0.001</max_step_size>
+</physics>
+
+<include>
+  <uri>model://sun</uri>
+</include>
+
+<include>
+  <uri>model://ground_plane</uri>
+</include>
+
+<!-- ================= WALLS ================= -->
+
+<model name="north_wall">
+<static>true</static>
+<pose>0 8.4 0.7 0 0 0</pose>
+<link name="l">
+<collision name="c"><geometry><box><size>16.8 0.28 2</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>16.8 0.28 2</size></box></geometry></visual>
+</link>
+</model>
+
+<model name="south_wall">
+<static>true</static>
+<pose>0 -8.4 0.7 0 0 0</pose>
+<link name="l">
+<collision name="c"><geometry><box><size>16.8 0.28 2</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>16.8 0.28 2</size></box></geometry></visual>
+</link>
+</model>
+
+<model name="east_wall">
+<static>true</static>
+<pose>8.4 0 0.7 0 0 0</pose>
+<link name="l">
+<collision name="c"><geometry><box><size>0.28 16.8 2</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>0.28 16.8 2</size></box></geometry></visual>
+</link>
+</model>
+
+<model name="west_wall">
+<static>true</static>
+<pose>-8.4 0 0.7 0 0 0</pose>
+<link name="l">
+<collision name="c"><geometry><box><size>0.28 16.8 2</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>0.28 16.8 2</size></box></geometry></visual>
+</link>
+</model>
+
+<model name="middle_wall">
+<static>true</static>
+<pose>0 -5.6 0.7 0 0 1.57</pose>
+<link name="l">
+<collision name="c"><geometry><box><size>5.6 0.21 2</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>5.6 0.21 2</size></box></geometry></visual>
+</link>
+</model>
+
+<model name="middle_wall2">
+<static>true</static>
+<pose>0 5.6 0.7 0 0 1.57</pose>
+<link name="l">
+<collision name="c"><geometry><box><size>5.6 0.21 2</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>5.6 0.21 2</size></box></geometry></visual>
+</link>
+</model>
+
+<!-- ================= SHELVES (scaled) ================= -->
+
+<model name="shelf1">
+<include>
+  <uri>model://aws_robomaker_warehouse_ShelfE_01</uri>
+  <scale>0.7 0.7 0.7</scale>
+</include>
+<pose>5.5 4.2 0 0 0 1.57</pose>
+</model>
+
+<model name="shelf2">
+<include>
+  <uri>model://aws_robomaker_warehouse_ShelfE_01</uri>
+  <scale>0.7 0.7 0.7</scale>
+</include>
+<pose>2.6 4.2 0 0 0 1.57</pose>
+</model>
+
+<model name="shelf3">
+<include>
+  <uri>model://aws_robomaker_warehouse_ShelfE_01</uri>
+  <scale>0.7 0.7 0.7</scale>
+</include>
+<pose>-5.0 4.2 0 0 0 1.57</pose>
+</model>
+
+<!-- ================= TABLE AREA (original size) ================= -->
+
+<model name="desk1">
+<include><uri>model://aws_robomaker_warehouse_DeskC_01</uri></include>
+<pose>-4.2 -0.8 0 0 0 0</pose>
+</model>
+
+<model name="desk2">
+<include><uri>model://aws_robomaker_warehouse_DeskC_01</uri></include>
+<pose>4.2 -1.2 0 0 0 1.57</pose>
+</model>
+
+<!-- ================= STORAGE ================= -->
+
+<model name="box1">
+<include><uri>model://aws_robomaker_warehouse_ClutteringC_01</uri></include>
+<pose>-3.5 -4.9 0 0 0 0</pose>
+</model>
+
+<model name="box2">
+<include><uri>model://aws_robomaker_warehouse_ClutteringA_01</uri></include>
+<pose>-4.9 -4.9 0 0 0 0</pose>
+</model>
+
+<!-- ================= TOOLS ================= -->
+
+<model name="bucket1">
+<include><uri>model://aws_robomaker_warehouse_Bucket_01</uri></include>
+<pose>1.4 -4.2 0 0 0 0</pose>
+</model>
+
+<model name="trash1">
+<include><uri>model://aws_robomaker_warehouse_TrashCanC_01</uri></include>
+<pose>-1.4 2.8 0 0 0 0</pose>
+</model>
+
+<model name="pallet1">
+<include>
+  <uri>model://aws_robomaker_warehouse_PalletJackB_01</uri>
+  <scale>1.7 1.7 1.7</scale>
+</include>
+<pose>5.6 -4.9 0 0 0 1.57</pose>
+</model>
+
+<!-- Camera -->
+<gui fullscreen='0'>
+<camera name='user_camera'>
+<pose>-12.6 0 14 0 0.9 0</pose>
+</camera>
+</gui>
+
+</world>
+</sdf>

@@ -1,0 +1,2 @@
+set(hand_planner_MESSAGE_FILES "msg/DetectionInfo.msg;msg/DetectionInfoArray.msg")
+set(hand_planner_SERVICE_FILES "srv/move_hand_single.srv;srv/move_hand_both.srv;srv/gripOnline.srv;srv/SetTargetClass.srv;srv/head_track.srv;srv/WriteString.srv;srv/PickAndMove.srv;srv/KeyboardJog.srv;srv/headkeyboardjog.srv;srv/MoveHandGeneral.srv;srv/MoveHandsGeneral.srv;srv/FingerControl.srv;srv/FingerScenario.srv;srv/arm_back_to_home.srv")

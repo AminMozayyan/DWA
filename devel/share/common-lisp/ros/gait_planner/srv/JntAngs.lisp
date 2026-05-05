@@ -1,0 +1,436 @@
+; Auto-generated. Do not edit!
+
+
+(cl:in-package gait_planner-srv)
+
+
+;//! \htmlinclude JntAngs-request.msg.html
+
+(cl:defclass <JntAngs-request> (roslisp-msg-protocol:ros-message)
+  ((iter
+    :reader iter
+    :initarg :iter
+    :type cl:integer
+    :initform 0)
+   (left_ft
+    :reader left_ft
+    :initarg :left_ft
+    :type (cl:vector cl:float)
+   :initform (cl:make-array 3 :element-type 'cl:float :initial-element 0.0))
+   (right_ft
+    :reader right_ft
+    :initarg :right_ft
+    :type (cl:vector cl:float)
+   :initform (cl:make-array 3 :element-type 'cl:float :initial-element 0.0))
+   (config
+    :reader config
+    :initarg :config
+    :type (cl:vector cl:float)
+   :initform (cl:make-array 12 :element-type 'cl:float :initial-element 0.0))
+   (jnt_vel
+    :reader jnt_vel
+    :initarg :jnt_vel
+    :type (cl:vector cl:float)
+   :initform (cl:make-array 12 :element-type 'cl:float :initial-element 0.0))
+   (accelerometer
+    :reader accelerometer
+    :initarg :accelerometer
+    :type (cl:vector cl:float)
+   :initform (cl:make-array 3 :element-type 'cl:float :initial-element 0.0))
+   (gyro
+    :reader gyro
+    :initarg :gyro
+    :type (cl:vector cl:float)
+   :initform (cl:make-array 3 :element-type 'cl:float :initial-element 0.0))
+   (right_bump
+    :reader right_bump
+    :initarg :right_bump
+    :type (cl:vector cl:integer)
+   :initform (cl:make-array 4 :element-type 'cl:integer :initial-element 0))
+   (left_bump
+    :reader left_bump
+    :initarg :left_bump
+    :type (cl:vector cl:integer)
+   :initform (cl:make-array 4 :element-type 'cl:integer :initial-element 0)))
+)
+
+(cl:defclass JntAngs-request (<JntAngs-request>)
+  ())
+
+(cl:defmethod cl:initialize-instance :after ((m <JntAngs-request>) cl:&rest args)
+  (cl:declare (cl:ignorable args))
+  (cl:unless (cl:typep m 'JntAngs-request)
+    (roslisp-msg-protocol:msg-deprecation-warning "using old message class name gait_planner-srv:<JntAngs-request> is deprecated: use gait_planner-srv:JntAngs-request instead.")))
+
+(cl:ensure-generic-function 'iter-val :lambda-list '(m))
+(cl:defmethod iter-val ((m <JntAngs-request>))
+  (roslisp-msg-protocol:msg-deprecation-warning "Using old-style slot reader gait_planner-srv:iter-val is deprecated.  Use gait_planner-srv:iter instead.")
+  (iter m))
+
+(cl:ensure-generic-function 'left_ft-val :lambda-list '(m))
+(cl:defmethod left_ft-val ((m <JntAngs-request>))
+  (roslisp-msg-protocol:msg-deprecation-warning "Using old-style slot reader gait_planner-srv:left_ft-val is deprecated.  Use gait_planner-srv:left_ft instead.")
+  (left_ft m))
+
+(cl:ensure-generic-function 'right_ft-val :lambda-list '(m))
+(cl:defmethod right_ft-val ((m <JntAngs-request>))
+  (roslisp-msg-protocol:msg-deprecation-warning "Using old-style slot reader gait_planner-srv:right_ft-val is deprecated.  Use gait_planner-srv:right_ft instead.")
+  (right_ft m))
+
+(cl:ensure-generic-function 'config-val :lambda-list '(m))
+(cl:defmethod config-val ((m <JntAngs-request>))
+  (roslisp-msg-protocol:msg-deprecation-warning "Using old-style slot reader gait_planner-srv:config-val is deprecated.  Use gait_planner-srv:config instead.")
+  (config m))
+
+(cl:ensure-generic-function 'jnt_vel-val :lambda-list '(m))
+(cl:defmethod jnt_vel-val ((m <JntAngs-request>))
+  (roslisp-msg-protocol:msg-deprecation-warning "Using old-style slot reader gait_planner-srv:jnt_vel-val is deprecated.  Use gait_planner-srv:jnt_vel instead.")
+  (jnt_vel m))
+
+(cl:ensure-generic-function 'accelerometer-val :lambda-list '(m))
+(cl:defmethod accelerometer-val ((m <JntAngs-request>))
+  (roslisp-msg-protocol:msg-deprecation-warning "Using old-style slot reader gait_planner-srv:accelerometer-val is deprecated.  Use gait_planner-srv:accelerometer instead.")
+  (accelerometer m))
+
+(cl:ensure-generic-function 'gyro-val :lambda-list '(m))
+(cl:defmethod gyro-val ((m <JntAngs-request>))
+  (roslisp-msg-protocol:msg-deprecation-warning "Using old-style slot reader gait_planner-srv:gyro-val is deprecated.  Use gait_planner-srv:gyro instead.")
+  (gyro m))
+
+(cl:ensure-generic-function 'right_bump-val :lambda-list '(m))
+(cl:defmethod right_bump-val ((m <JntAngs-request>))
+  (roslisp-msg-protocol:msg-deprecation-warning "Using old-style slot reader gait_planner-srv:right_bump-val is deprecated.  Use gait_planner-srv:right_bump instead.")
+  (right_bump m))
+
+(cl:ensure-generic-function 'left_bump-val :lambda-list '(m))
+(cl:defmethod left_bump-val ((m <JntAngs-request>))
+  (roslisp-msg-protocol:msg-deprecation-warning "Using old-style slot reader gait_planner-srv:left_bump-val is deprecated.  Use gait_planner-srv:left_bump instead.")
+  (left_bump m))
+(cl:defmethod roslisp-msg-protocol:serialize ((msg <JntAngs-request>) ostream)
+  "Serializes a message object of type '<JntAngs-request>"
+  (cl:let* ((signed (cl:slot-value msg 'iter)) (unsigned (cl:if (cl:< signed 0) (cl:+ signed 4294967296) signed)))
+    (cl:write-byte (cl:ldb (cl:byte 8 0) unsigned) ostream)
+    (cl:write-byte (cl:ldb (cl:byte 8 8) unsigned) ostream)
+    (cl:write-byte (cl:ldb (cl:byte 8 16) unsigned) ostream)
+    (cl:write-byte (cl:ldb (cl:byte 8 24) unsigned) ostream)
+    )
+  (cl:map cl:nil #'(cl:lambda (ele) (cl:let ((bits (roslisp-utils:encode-double-float-bits ele)))
+    (cl:write-byte (cl:ldb (cl:byte 8 0) bits) ostream)
+    (cl:write-byte (cl:ldb (cl:byte 8 8) bits) ostream)
+    (cl:write-byte (cl:ldb (cl:byte 8 16) bits) ostream)
+    (cl:write-byte (cl:ldb (cl:byte 8 24) bits) ostream)
+    (cl:write-byte (cl:ldb (cl:byte 8 32) bits) ostream)
+    (cl:write-byte (cl:ldb (cl:byte 8 40) bits) ostream)
+    (cl:write-byte (cl:ldb (cl:byte 8 48) bits) ostream)
+    (cl:write-byte (cl:ldb (cl:byte 8 56) bits) ostream)))
+   (cl:slot-value msg 'left_ft))
+  (cl:map cl:nil #'(cl:lambda (ele) (cl:let ((bits (roslisp-utils:encode-double-float-bits ele)))
+    (cl:write-byte (cl:ldb (cl:byte 8 0) bits) ostream)
+    (cl:write-byte (cl:ldb (cl:byte 8 8) bits) ostream)
+    (cl:write-byte (cl:ldb (cl:byte 8 16) bits) ostream)
+    (cl:write-byte (cl:ldb (cl:byte 8 24) bits) ostream)
+    (cl:write-byte (cl:ldb (cl:byte 8 32) bits) ostream)
+    (cl:write-byte (cl:ldb (cl:byte 8 40) bits) ostream)
+    (cl:write-byte (cl:ldb (cl:byte 8 48) bits) ostream)
+    (cl:write-byte (cl:ldb (cl:byte 8 56) bits) ostream)))
+   (cl:slot-value msg 'right_ft))
+  (cl:map cl:nil #'(cl:lambda (ele) (cl:let ((bits (roslisp-utils:encode-double-float-bits ele)))
+    (cl:write-byte (cl:ldb (cl:byte 8 0) bits) ostream)
+    (cl:write-byte (cl:ldb (cl:byte 8 8) bits) ostream)
+    (cl:write-byte (cl:ldb (cl:byte 8 16) bits) ostream)
+    (cl:write-byte (cl:ldb (cl:byte 8 24) bits) ostream)
+    (cl:write-byte (cl:ldb (cl:byte 8 32) bits) ostream)
+    (cl:write-byte (cl:ldb (cl:byte 8 40) bits) ostream)
+    (cl:write-byte (cl:ldb (cl:byte 8 48) bits) ostream)
+    (cl:write-byte (cl:ldb (cl:byte 8 56) bits) ostream)))
+   (cl:slot-value msg 'config))
+  (cl:map cl:nil #'(cl:lambda (ele) (cl:let ((bits (roslisp-utils:encode-double-float-bits ele)))
+    (cl:write-byte (cl:ldb (cl:byte 8 0) bits) ostream)
+    (cl:write-byte (cl:ldb (cl:byte 8 8) bits) ostream)
+    (cl:write-byte (cl:ldb (cl:byte 8 16) bits) ostream)
+    (cl:write-byte (cl:ldb (cl:byte 8 24) bits) ostream)
+    (cl:write-byte (cl:ldb (cl:byte 8 32) bits) ostream)
+    (cl:write-byte (cl:ldb (cl:byte 8 40) bits) ostream)
+    (cl:write-byte (cl:ldb (cl:byte 8 48) bits) ostream)
+    (cl:write-byte (cl:ldb (cl:byte 8 56) bits) ostream)))
+   (cl:slot-value msg 'jnt_vel))
+  (cl:map cl:nil #'(cl:lambda (ele) (cl:let ((bits (roslisp-utils:encode-double-float-bits ele)))
+    (cl:write-byte (cl:ldb (cl:byte 8 0) bits) ostream)
+    (cl:write-byte (cl:ldb (cl:byte 8 8) bits) ostream)
+    (cl:write-byte (cl:ldb (cl:byte 8 16) bits) ostream)
+    (cl:write-byte (cl:ldb (cl:byte 8 24) bits) ostream)
+    (cl:write-byte (cl:ldb (cl:byte 8 32) bits) ostream)
+    (cl:write-byte (cl:ldb (cl:byte 8 40) bits) ostream)
+    (cl:write-byte (cl:ldb (cl:byte 8 48) bits) ostream)
+    (cl:write-byte (cl:ldb (cl:byte 8 56) bits) ostream)))
+   (cl:slot-value msg 'accelerometer))
+  (cl:map cl:nil #'(cl:lambda (ele) (cl:let ((bits (roslisp-utils:encode-double-float-bits ele)))
+    (cl:write-byte (cl:ldb (cl:byte 8 0) bits) ostream)
+    (cl:write-byte (cl:ldb (cl:byte 8 8) bits) ostream)
+    (cl:write-byte (cl:ldb (cl:byte 8 16) bits) ostream)
+    (cl:write-byte (cl:ldb (cl:byte 8 24) bits) ostream)
+    (cl:write-byte (cl:ldb (cl:byte 8 32) bits) ostream)
+    (cl:write-byte (cl:ldb (cl:byte 8 40) bits) ostream)
+    (cl:write-byte (cl:ldb (cl:byte 8 48) bits) ostream)
+    (cl:write-byte (cl:ldb (cl:byte 8 56) bits) ostream)))
+   (cl:slot-value msg 'gyro))
+  (cl:map cl:nil #'(cl:lambda (ele) (cl:let* ((signed ele) (unsigned (cl:if (cl:< signed 0) (cl:+ signed 4294967296) signed)))
+    (cl:write-byte (cl:ldb (cl:byte 8 0) unsigned) ostream)
+    (cl:write-byte (cl:ldb (cl:byte 8 8) unsigned) ostream)
+    (cl:write-byte (cl:ldb (cl:byte 8 16) unsigned) ostream)
+    (cl:write-byte (cl:ldb (cl:byte 8 24) unsigned) ostream)
+    ))
+   (cl:slot-value msg 'right_bump))
+  (cl:map cl:nil #'(cl:lambda (ele) (cl:let* ((signed ele) (unsigned (cl:if (cl:< signed 0) (cl:+ signed 4294967296) signed)))
+    (cl:write-byte (cl:ldb (cl:byte 8 0) unsigned) ostream)
+    (cl:write-byte (cl:ldb (cl:byte 8 8) unsigned) ostream)
+    (cl:write-byte (cl:ldb (cl:byte 8 16) unsigned) ostream)
+    (cl:write-byte (cl:ldb (cl:byte 8 24) unsigned) ostream)
+    ))
+   (cl:slot-value msg 'left_bump))
+)
+(cl:defmethod roslisp-msg-protocol:deserialize ((msg <JntAngs-request>) istream)
+  "Deserializes a message object of type '<JntAngs-request>"
+    (cl:let ((unsigned 0))
+      (cl:setf (cl:ldb (cl:byte 8 0) unsigned) (cl:read-byte istream))
+      (cl:setf (cl:ldb (cl:byte 8 8) unsigned) (cl:read-byte istream))
+      (cl:setf (cl:ldb (cl:byte 8 16) unsigned) (cl:read-byte istream))
+      (cl:setf (cl:ldb (cl:byte 8 24) unsigned) (cl:read-byte istream))
+      (cl:setf (cl:slot-value msg 'iter) (cl:if (cl:< unsigned 2147483648) unsigned (cl:- unsigned 4294967296))))
+  (cl:setf (cl:slot-value msg 'left_ft) (cl:make-array 3))
+  (cl:let ((vals (cl:slot-value msg 'left_ft)))
+    (cl:dotimes (i 3)
+    (cl:let ((bits 0))
+      (cl:setf (cl:ldb (cl:byte 8 0) bits) (cl:read-byte istream))
+      (cl:setf (cl:ldb (cl:byte 8 8) bits) (cl:read-byte istream))
+      (cl:setf (cl:ldb (cl:byte 8 16) bits) (cl:read-byte istream))
+      (cl:setf (cl:ldb (cl:byte 8 24) bits) (cl:read-byte istream))
+      (cl:setf (cl:ldb (cl:byte 8 32) bits) (cl:read-byte istream))
+      (cl:setf (cl:ldb (cl:byte 8 40) bits) (cl:read-byte istream))
+      (cl:setf (cl:ldb (cl:byte 8 48) bits) (cl:read-byte istream))
+      (cl:setf (cl:ldb (cl:byte 8 56) bits) (cl:read-byte istream))
+    (cl:setf (cl:aref vals i) (roslisp-utils:decode-double-float-bits bits)))))
+  (cl:setf (cl:slot-value msg 'right_ft) (cl:make-array 3))
+  (cl:let ((vals (cl:slot-value msg 'right_ft)))
+    (cl:dotimes (i 3)
+    (cl:let ((bits 0))
+      (cl:setf (cl:ldb (cl:byte 8 0) bits) (cl:read-byte istream))
+      (cl:setf (cl:ldb (cl:byte 8 8) bits) (cl:read-byte istream))
+      (cl:setf (cl:ldb (cl:byte 8 16) bits) (cl:read-byte istream))
+      (cl:setf (cl:ldb (cl:byte 8 24) bits) (cl:read-byte istream))
+      (cl:setf (cl:ldb (cl:byte 8 32) bits) (cl:read-byte istream))
+      (cl:setf (cl:ldb (cl:byte 8 40) bits) (cl:read-byte istream))
+      (cl:setf (cl:ldb (cl:byte 8 48) bits) (cl:read-byte istream))
+      (cl:setf (cl:ldb (cl:byte 8 56) bits) (cl:read-byte istream))
+    (cl:setf (cl:aref vals i) (roslisp-utils:decode-double-float-bits bits)))))
+  (cl:setf (cl:slot-value msg 'config) (cl:make-array 12))
+  (cl:let ((vals (cl:slot-value msg 'config)))
+    (cl:dotimes (i 12)
+    (cl:let ((bits 0))
+      (cl:setf (cl:ldb (cl:byte 8 0) bits) (cl:read-byte istream))
+      (cl:setf (cl:ldb (cl:byte 8 8) bits) (cl:read-byte istream))
+      (cl:setf (cl:ldb (cl:byte 8 16) bits) (cl:read-byte istream))
+      (cl:setf (cl:ldb (cl:byte 8 24) bits) (cl:read-byte istream))
+      (cl:setf (cl:ldb (cl:byte 8 32) bits) (cl:read-byte istream))
+      (cl:setf (cl:ldb (cl:byte 8 40) bits) (cl:read-byte istream))
+      (cl:setf (cl:ldb (cl:byte 8 48) bits) (cl:read-byte istream))
+      (cl:setf (cl:ldb (cl:byte 8 56) bits) (cl:read-byte istream))
+    (cl:setf (cl:aref vals i) (roslisp-utils:decode-double-float-bits bits)))))
+  (cl:setf (cl:slot-value msg 'jnt_vel) (cl:make-array 12))
+  (cl:let ((vals (cl:slot-value msg 'jnt_vel)))
+    (cl:dotimes (i 12)
+    (cl:let ((bits 0))
+      (cl:setf (cl:ldb (cl:byte 8 0) bits) (cl:read-byte istream))
+      (cl:setf (cl:ldb (cl:byte 8 8) bits) (cl:read-byte istream))
+      (cl:setf (cl:ldb (cl:byte 8 16) bits) (cl:read-byte istream))
+      (cl:setf (cl:ldb (cl:byte 8 24) bits) (cl:read-byte istream))
+      (cl:setf (cl:ldb (cl:byte 8 32) bits) (cl:read-byte istream))
+      (cl:setf (cl:ldb (cl:byte 8 40) bits) (cl:read-byte istream))
+      (cl:setf (cl:ldb (cl:byte 8 48) bits) (cl:read-byte istream))
+      (cl:setf (cl:ldb (cl:byte 8 56) bits) (cl:read-byte istream))
+    (cl:setf (cl:aref vals i) (roslisp-utils:decode-double-float-bits bits)))))
+  (cl:setf (cl:slot-value msg 'accelerometer) (cl:make-array 3))
+  (cl:let ((vals (cl:slot-value msg 'accelerometer)))
+    (cl:dotimes (i 3)
+    (cl:let ((bits 0))
+      (cl:setf (cl:ldb (cl:byte 8 0) bits) (cl:read-byte istream))
+      (cl:setf (cl:ldb (cl:byte 8 8) bits) (cl:read-byte istream))
+      (cl:setf (cl:ldb (cl:byte 8 16) bits) (cl:read-byte istream))
+      (cl:setf (cl:ldb (cl:byte 8 24) bits) (cl:read-byte istream))
+      (cl:setf (cl:ldb (cl:byte 8 32) bits) (cl:read-byte istream))
+      (cl:setf (cl:ldb (cl:byte 8 40) bits) (cl:read-byte istream))
+      (cl:setf (cl:ldb (cl:byte 8 48) bits) (cl:read-byte istream))
+      (cl:setf (cl:ldb (cl:byte 8 56) bits) (cl:read-byte istream))
+    (cl:setf (cl:aref vals i) (roslisp-utils:decode-double-float-bits bits)))))
+  (cl:setf (cl:slot-value msg 'gyro) (cl:make-array 3))
+  (cl:let ((vals (cl:slot-value msg 'gyro)))
+    (cl:dotimes (i 3)
+    (cl:let ((bits 0))
+      (cl:setf (cl:ldb (cl:byte 8 0) bits) (cl:read-byte istream))
+      (cl:setf (cl:ldb (cl:byte 8 8) bits) (cl:read-byte istream))
+      (cl:setf (cl:ldb (cl:byte 8 16) bits) (cl:read-byte istream))
+      (cl:setf (cl:ldb (cl:byte 8 24) bits) (cl:read-byte istream))
+      (cl:setf (cl:ldb (cl:byte 8 32) bits) (cl:read-byte istream))
+      (cl:setf (cl:ldb (cl:byte 8 40) bits) (cl:read-byte istream))
+      (cl:setf (cl:ldb (cl:byte 8 48) bits) (cl:read-byte istream))
+      (cl:setf (cl:ldb (cl:byte 8 56) bits) (cl:read-byte istream))
+    (cl:setf (cl:aref vals i) (roslisp-utils:decode-double-float-bits bits)))))
+  (cl:setf (cl:slot-value msg 'right_bump) (cl:make-array 4))
+  (cl:let ((vals (cl:slot-value msg 'right_bump)))
+    (cl:dotimes (i 4)
+    (cl:let ((unsigned 0))
+      (cl:setf (cl:ldb (cl:byte 8 0) unsigned) (cl:read-byte istream))
+      (cl:setf (cl:ldb (cl:byte 8 8) unsigned) (cl:read-byte istream))
+      (cl:setf (cl:ldb (cl:byte 8 16) unsigned) (cl:read-byte istream))
+      (cl:setf (cl:ldb (cl:byte 8 24) unsigned) (cl:read-byte istream))
+      (cl:setf (cl:aref vals i) (cl:if (cl:< unsigned 2147483648) unsigned (cl:- unsigned 4294967296))))))
+  (cl:setf (cl:slot-value msg 'left_bump) (cl:make-array 4))
+  (cl:let ((vals (cl:slot-value msg 'left_bump)))
+    (cl:dotimes (i 4)
+    (cl:let ((unsigned 0))
+      (cl:setf (cl:ldb (cl:byte 8 0) unsigned) (cl:read-byte istream))
+      (cl:setf (cl:ldb (cl:byte 8 8) unsigned) (cl:read-byte istream))
+      (cl:setf (cl:ldb (cl:byte 8 16) unsigned) (cl:read-byte istream))
+      (cl:setf (cl:ldb (cl:byte 8 24) unsigned) (cl:read-byte istream))
+      (cl:setf (cl:aref vals i) (cl:if (cl:< unsigned 2147483648) unsigned (cl:- unsigned 4294967296))))))
+  msg
+)
+(cl:defmethod roslisp-msg-protocol:ros-datatype ((msg (cl:eql '<JntAngs-request>)))
+  "Returns string type for a service object of type '<JntAngs-request>"
+  "gait_planner/JntAngsRequest")
+(cl:defmethod roslisp-msg-protocol:ros-datatype ((msg (cl:eql 'JntAngs-request)))
+  "Returns string type for a service object of type 'JntAngs-request"
+  "gait_planner/JntAngsRequest")
+(cl:defmethod roslisp-msg-protocol:md5sum ((type (cl:eql '<JntAngs-request>)))
+  "Returns md5sum for a message object of type '<JntAngs-request>"
+  "fbb7ac35d65990f4d0320b27a7bdc3d8")
+(cl:defmethod roslisp-msg-protocol:md5sum ((type (cl:eql 'JntAngs-request)))
+  "Returns md5sum for a message object of type 'JntAngs-request"
+  "fbb7ac35d65990f4d0320b27a7bdc3d8")
+(cl:defmethod roslisp-msg-protocol:message-definition ((type (cl:eql '<JntAngs-request>)))
+  "Returns full string definition for message of type '<JntAngs-request>"
+  (cl:format cl:nil "int32 iter~%float64[3] left_ft~%float64[3] right_ft~%float64[12] config~%float64[12] jnt_vel~%float64[3] accelerometer~%float64[3] gyro~%int32[4] right_bump~%int32[4] left_bump~%~%~%"))
+(cl:defmethod roslisp-msg-protocol:message-definition ((type (cl:eql 'JntAngs-request)))
+  "Returns full string definition for message of type 'JntAngs-request"
+  (cl:format cl:nil "int32 iter~%float64[3] left_ft~%float64[3] right_ft~%float64[12] config~%float64[12] jnt_vel~%float64[3] accelerometer~%float64[3] gyro~%int32[4] right_bump~%int32[4] left_bump~%~%~%"))
+(cl:defmethod roslisp-msg-protocol:serialization-length ((msg <JntAngs-request>))
+  (cl:+ 0
+     4
+     0 (cl:reduce #'cl:+ (cl:slot-value msg 'left_ft) :key #'(cl:lambda (ele) (cl:declare (cl:ignorable ele)) (cl:+ 8)))
+     0 (cl:reduce #'cl:+ (cl:slot-value msg 'right_ft) :key #'(cl:lambda (ele) (cl:declare (cl:ignorable ele)) (cl:+ 8)))
+     0 (cl:reduce #'cl:+ (cl:slot-value msg 'config) :key #'(cl:lambda (ele) (cl:declare (cl:ignorable ele)) (cl:+ 8)))
+     0 (cl:reduce #'cl:+ (cl:slot-value msg 'jnt_vel) :key #'(cl:lambda (ele) (cl:declare (cl:ignorable ele)) (cl:+ 8)))
+     0 (cl:reduce #'cl:+ (cl:slot-value msg 'accelerometer) :key #'(cl:lambda (ele) (cl:declare (cl:ignorable ele)) (cl:+ 8)))
+     0 (cl:reduce #'cl:+ (cl:slot-value msg 'gyro) :key #'(cl:lambda (ele) (cl:declare (cl:ignorable ele)) (cl:+ 8)))
+     0 (cl:reduce #'cl:+ (cl:slot-value msg 'right_bump) :key #'(cl:lambda (ele) (cl:declare (cl:ignorable ele)) (cl:+ 4)))
+     0 (cl:reduce #'cl:+ (cl:slot-value msg 'left_bump) :key #'(cl:lambda (ele) (cl:declare (cl:ignorable ele)) (cl:+ 4)))
+))
+(cl:defmethod roslisp-msg-protocol:ros-message-to-list ((msg <JntAngs-request>))
+  "Converts a ROS message object to a list"
+  (cl:list 'JntAngs-request
+    (cl:cons ':iter (iter msg))
+    (cl:cons ':left_ft (left_ft msg))
+    (cl:cons ':right_ft (right_ft msg))
+    (cl:cons ':config (config msg))
+    (cl:cons ':jnt_vel (jnt_vel msg))
+    (cl:cons ':accelerometer (accelerometer msg))
+    (cl:cons ':gyro (gyro msg))
+    (cl:cons ':right_bump (right_bump msg))
+    (cl:cons ':left_bump (left_bump msg))
+))
+;//! \htmlinclude JntAngs-response.msg.html
+
+(cl:defclass <JntAngs-response> (roslisp-msg-protocol:ros-message)
+  ((jnt_angs
+    :reader jnt_angs
+    :initarg :jnt_angs
+    :type (cl:vector cl:float)
+   :initform (cl:make-array 12 :element-type 'cl:float :initial-element 0.0))
+   (status
+    :reader status
+    :initarg :status
+    :type cl:fixnum
+    :initform 0))
+)
+
+(cl:defclass JntAngs-response (<JntAngs-response>)
+  ())
+
+(cl:defmethod cl:initialize-instance :after ((m <JntAngs-response>) cl:&rest args)
+  (cl:declare (cl:ignorable args))
+  (cl:unless (cl:typep m 'JntAngs-response)
+    (roslisp-msg-protocol:msg-deprecation-warning "using old message class name gait_planner-srv:<JntAngs-response> is deprecated: use gait_planner-srv:JntAngs-response instead.")))
+
+(cl:ensure-generic-function 'jnt_angs-val :lambda-list '(m))
+(cl:defmethod jnt_angs-val ((m <JntAngs-response>))
+  (roslisp-msg-protocol:msg-deprecation-warning "Using old-style slot reader gait_planner-srv:jnt_angs-val is deprecated.  Use gait_planner-srv:jnt_angs instead.")
+  (jnt_angs m))
+
+(cl:ensure-generic-function 'status-val :lambda-list '(m))
+(cl:defmethod status-val ((m <JntAngs-response>))
+  (roslisp-msg-protocol:msg-deprecation-warning "Using old-style slot reader gait_planner-srv:status-val is deprecated.  Use gait_planner-srv:status instead.")
+  (status m))
+(cl:defmethod roslisp-msg-protocol:serialize ((msg <JntAngs-response>) ostream)
+  "Serializes a message object of type '<JntAngs-response>"
+  (cl:map cl:nil #'(cl:lambda (ele) (cl:let ((bits (roslisp-utils:encode-single-float-bits ele)))
+    (cl:write-byte (cl:ldb (cl:byte 8 0) bits) ostream)
+    (cl:write-byte (cl:ldb (cl:byte 8 8) bits) ostream)
+    (cl:write-byte (cl:ldb (cl:byte 8 16) bits) ostream)
+    (cl:write-byte (cl:ldb (cl:byte 8 24) bits) ostream)))
+   (cl:slot-value msg 'jnt_angs))
+  (cl:let* ((signed (cl:slot-value msg 'status)) (unsigned (cl:if (cl:< signed 0) (cl:+ signed 256) signed)))
+    (cl:write-byte (cl:ldb (cl:byte 8 0) unsigned) ostream)
+    )
+)
+(cl:defmethod roslisp-msg-protocol:deserialize ((msg <JntAngs-response>) istream)
+  "Deserializes a message object of type '<JntAngs-response>"
+  (cl:setf (cl:slot-value msg 'jnt_angs) (cl:make-array 12))
+  (cl:let ((vals (cl:slot-value msg 'jnt_angs)))
+    (cl:dotimes (i 12)
+    (cl:let ((bits 0))
+      (cl:setf (cl:ldb (cl:byte 8 0) bits) (cl:read-byte istream))
+      (cl:setf (cl:ldb (cl:byte 8 8) bits) (cl:read-byte istream))
+      (cl:setf (cl:ldb (cl:byte 8 16) bits) (cl:read-byte istream))
+      (cl:setf (cl:ldb (cl:byte 8 24) bits) (cl:read-byte istream))
+    (cl:setf (cl:aref vals i) (roslisp-utils:decode-single-float-bits bits)))))
+    (cl:let ((unsigned 0))
+      (cl:setf (cl:ldb (cl:byte 8 0) unsigned) (cl:read-byte istream))
+      (cl:setf (cl:slot-value msg 'status) (cl:if (cl:< unsigned 128) unsigned (cl:- unsigned 256))))
+  msg
+)
+(cl:defmethod roslisp-msg-protocol:ros-datatype ((msg (cl:eql '<JntAngs-response>)))
+  "Returns string type for a service object of type '<JntAngs-response>"
+  "gait_planner/JntAngsResponse")
+(cl:defmethod roslisp-msg-protocol:ros-datatype ((msg (cl:eql 'JntAngs-response)))
+  "Returns string type for a service object of type 'JntAngs-response"
+  "gait_planner/JntAngsResponse")
+(cl:defmethod roslisp-msg-protocol:md5sum ((type (cl:eql '<JntAngs-response>)))
+  "Returns md5sum for a message object of type '<JntAngs-response>"
+  "fbb7ac35d65990f4d0320b27a7bdc3d8")
+(cl:defmethod roslisp-msg-protocol:md5sum ((type (cl:eql 'JntAngs-response)))
+  "Returns md5sum for a message object of type 'JntAngs-response"
+  "fbb7ac35d65990f4d0320b27a7bdc3d8")
+(cl:defmethod roslisp-msg-protocol:message-definition ((type (cl:eql '<JntAngs-response>)))
+  "Returns full string definition for message of type '<JntAngs-response>"
+  (cl:format cl:nil "float32[12] jnt_angs~%int8 status~%~%~%"))
+(cl:defmethod roslisp-msg-protocol:message-definition ((type (cl:eql 'JntAngs-response)))
+  "Returns full string definition for message of type 'JntAngs-response"
+  (cl:format cl:nil "float32[12] jnt_angs~%int8 status~%~%~%"))
+(cl:defmethod roslisp-msg-protocol:serialization-length ((msg <JntAngs-response>))
+  (cl:+ 0
+     0 (cl:reduce #'cl:+ (cl:slot-value msg 'jnt_angs) :key #'(cl:lambda (ele) (cl:declare (cl:ignorable ele)) (cl:+ 4)))
+     1
+))
+(cl:defmethod roslisp-msg-protocol:ros-message-to-list ((msg <JntAngs-response>))
+  "Converts a ROS message object to a list"
+  (cl:list 'JntAngs-response
+    (cl:cons ':jnt_angs (jnt_angs msg))
+    (cl:cons ':status (status msg))
+))
+(cl:defmethod roslisp-msg-protocol:service-request-type ((msg (cl:eql 'JntAngs)))
+  'JntAngs-request)
+(cl:defmethod roslisp-msg-protocol:service-response-type ((msg (cl:eql 'JntAngs)))
+  'JntAngs-response)
+(cl:defmethod roslisp-msg-protocol:ros-datatype ((msg (cl:eql 'JntAngs)))
+  "Returns string type for a service object of type '<JntAngs>"
+  "gait_planner/JntAngs")

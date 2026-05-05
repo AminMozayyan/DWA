@@ -1,0 +1,231 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+
+<world name="factory_world">
+
+<physics type="ode">
+  <gravity>0 0 -9.81</gravity>
+  <real_time_update_rate>1000</real_time_update_rate>
+  <max_step_size>0.001</max_step_size>
+</physics>
+
+<include>
+  <uri>model://sun</uri>
+</include>
+
+<include>
+  <uri>model://ground_plane</uri>
+</include>
+
+<!-- ================= WALLS ================= -->
+
+<model name="north_wall">
+<static>true</static>
+<pose>0 8.4 0.7 0 0 0</pose>
+<link name="l">
+<collision name="c"><geometry><box><size>16.8 0.28 2</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>16.8 0.28 2</size></box></geometry></visual>
+</link>
+</model>
+
+<model name="south_wall">
+<static>true</static>
+<pose>0 -8.4 0.7 0 0 0</pose>
+<link name="l">
+<collision name="c"><geometry><box><size>16.8 0.28 2</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>16.8 0.28 2</size></box></geometry></visual>
+</link>
+</model>
+
+<model name="east_wall">
+<static>true</static>
+<pose>8.4 0 0.7 0 0 0</pose>
+<link name="l">
+<collision name="c"><geometry><box><size>0.28 16.8 2</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>0.28 16.8 2</size></box></geometry></visual>
+</link>
+</model>
+
+<model name="west_wall">
+<static>true</static>
+<pose>-8.4 0 0.7 0 0 0</pose>
+<link name="l">
+<collision name="c"><geometry><box><size>0.28 16.8 2</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>0.28 16.8 2</size></box></geometry></visual>
+</link>
+</model>
+
+<model name="middle_wall">
+<static>true</static>
+<pose>0 -5.6 0.7 0 0 1.57</pose>
+<link name="l">
+<collision name="c"><geometry><box><size>5.6 0.21 2</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>5.6 0.21 2</size></box></geometry></visual>
+</link>
+</model>
+
+<model name="middle_wall2">
+<static>true</static>
+<pose>0 5.6 0.7 0 0 1.57</pose>
+<link name="l">
+<collision name="c"><geometry><box><size>5.6 0.21 2</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>5.6 0.21 2</size></box></geometry></visual>
+</link>
+</model>
+
+<!-- ================= SHELVES (scaled) ================= -->
+
+<model name="shelf1">
+  <static>true</static>
+  <pose>5.5 4.2 0 0 0 1.57</pose>
+  <link name="link">
+    <collision name="collision">
+      <geometry>
+        <box><size>4.2 1.1 1.8</size></box>
+      </geometry>
+    </collision>
+    <visual name="visual">
+      <geometry>
+        <box><size>4.2 1.1 1.8</size></box>
+      </geometry>
+    </visual>
+  </link>
+</model>
+
+<model name="shelf2">
+  <static>true</static>
+  <pose>2.6 4.2 0 0 0 1.57</pose>
+  <link name="link">
+    <collision name="collision">
+      <geometry>
+        <box><size>4.2 1.1 1.8</size></box>
+      </geometry>
+    </collision>
+    <visual name="visual">
+      <geometry>
+        <box><size>4.2 1.1 1.8</size></box>
+      </geometry>
+    </visual>
+  </link>
+</model>
+
+
+<model name="shelf3">
+  <static>true</static>
+  <pose>-5.0 4.2 0 0 0 1.57</pose>
+  <link name="link">
+    <collision name="collision">
+      <geometry>
+        <box><size>4.2 1.1 1.8</size></box>
+      </geometry>
+    </collision>
+    <visual name="visual">
+      <geometry>
+        <box><size>4.2 1.1 1.8</size></box>
+      </geometry>
+    </visual>
+  </link>
+</model>
+
+
+<!-- ================= TABLE AREA (original size) ================= -->
+<model name="desk1">
+  <static>true</static>
+  <pose>-4.2 -0.7 0.375 0 0 1.57</pose>
+  <link name="link">
+    <collision name="collision">
+      <geometry>
+        <box><size>1.2 0.8 0.75</size></box>
+      </geometry>
+    </collision>
+    <visual name="visual">
+      <geometry>
+        <box><size>1.2 0.8 0.75</size></box>
+      </geometry>
+    </visual>
+  </link>
+</model>
+
+
+<model name="desk2">
+  <static>true</static>
+  <pose>4.2 -1.2 0 0 0 0</pose>
+  <link name="link">
+    <collision name="collision">
+      <geometry>
+        <box><size>1.2 0.8 0.75</size></box>
+      </geometry>
+    </collision>
+    <visual name="visual">
+      <geometry>
+        <box><size>1.2 0.8 0.75</size></box>
+      </geometry>
+    </visual>
+  </link>
+</model>
+
+
+<!-- ================= STORAGE ================= -->
+
+<model name="box1">
+<include><uri>model://aws_robomaker_warehouse_ClutteringC_01</uri></include>
+<pose>-3.5 -4.9 0 0 0 0</pose>
+</model>
+
+<model name="box2">
+<include><uri>model://aws_robomaker_warehouse_ClutteringA_01</uri></include>
+<pose>-4.9 -4.9 0 0 0 0</pose>
+</model>
+
+<!-- ================= TOOLS ================= -->
+
+<model name="bucket1">
+<include><uri>model://aws_robomaker_warehouse_Bucket_01</uri></include>
+<pose>1.4 -4.2 0 0 0 0</pose>
+</model>
+
+
+<model name="trash1">
+  <static>true</static>
+  <pose>-1.4 2.8 0.45 0 0 0</pose>
+  <link name="link">
+    <collision name="collision">
+      <geometry>
+        <box><size>1.7 0.8 1.5</size></box>
+      </geometry>
+    </collision>
+    <visual name="visual">
+      <geometry>
+        <box><size>1.7 0.8 1.5</size></box>
+      </geometry>
+    </visual>
+  </link>
+</model>
+
+<model name="pallet1">
+  <static>true</static>
+  <pose>5.6 -4.9 0.6 0 0 1.57</pose>
+  <link name="link">
+    <collision name="collision">
+      <geometry>
+        <box><size>1.5 1.0 1.2</size></box>
+      </geometry>
+    </collision>
+    <visual name="visual">
+      <geometry>
+        <box><size>1.5 1.0 1.2</size></box>
+      </geometry>
+    </visual>
+  </link>
+</model>
+
+
+<!-- Camera -->
+<gui fullscreen='0'>
+<camera name='user_camera'>
+<pose>-12.6 0 14 0 0.9 0</pose>
+</camera>
+</gui>
+
+</world>
+</sdf>

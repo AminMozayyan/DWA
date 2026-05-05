@@ -1,0 +1,23 @@
+
+(cl:in-package :asdf)
+
+(defsystem "gait_planner-srv"
+  :depends-on (:roslisp-msg-protocol :roslisp-utils )
+  :components ((:file "_package")
+    (:file "GeneralTraj" :depends-on ("_package_GeneralTraj"))
+    (:file "_package_GeneralTraj" :depends-on ("_package"))
+    (:file "JntAngs" :depends-on ("_package_JntAngs"))
+    (:file "_package_JntAngs" :depends-on ("_package"))
+    (:file "KeyboardWalkSeq" :depends-on ("_package_KeyboardWalkSeq"))
+    (:file "_package_KeyboardWalkSeq" :depends-on ("_package"))
+    (:file "Trajectory" :depends-on ("_package_Trajectory"))
+    (:file "_package_Trajectory" :depends-on ("_package"))
+    (:file "command" :depends-on ("_package_command"))
+    (:file "_package_command" :depends-on ("_package"))
+    (:file "getdata" :depends-on ("_package_getdata"))
+    (:file "_package_getdata" :depends-on ("_package"))
+    (:file "move_hand_both" :depends-on ("_package_move_hand_both"))
+    (:file "_package_move_hand_both" :depends-on ("_package"))
+    (:file "move_hand_single" :depends-on ("_package_move_hand_single"))
+    (:file "_package_move_hand_single" :depends-on ("_package"))
+  ))

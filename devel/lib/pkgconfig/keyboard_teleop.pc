@@ -1,0 +1,8 @@
+prefix=/home/mozayyan/dwa_ws/devel
+
+Name: keyboard_teleop
+Description: Description of keyboard_teleop
+Version: 0.0.0
+Cflags: -I/home/mozayyan/dwa_ws/src/surenaV_core/keyboard_teleop/include
+Libs: -L${prefix}/lib 
+Requires: 

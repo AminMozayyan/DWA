@@ -1,0 +1,8 @@
+prefix=/home/mozayyan/dwa_ws/devel
+
+Name: robot_manager
+Description: Description of robot_manager
+Version: 0.0.0
+Cflags: -I/home/mozayyan/dwa_ws/devel/include -I/home/mozayyan/dwa_ws/src/surenaV_core/robot_manager/include
+Libs: -L${prefix}/lib 
+Requires: roscpp rospy std_msgs message_runtime

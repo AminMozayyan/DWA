@@ -1,0 +1,8 @@
+prefix=/home/mozayyan/dwa_ws/install
+
+Name: keyboard_teleop
+Description: Description of keyboard_teleop
+Version: 0.0.0
+Cflags: -I${prefix}/include
+Libs: -L${prefix}/lib 
+Requires: 

@@ -1,0 +1,2 @@
+aws-robomaker-small-warehouse-world:surenaV_core/gait_planner:surenaV_core/hand_planner:surenaV_core/keyboard_teleop:surenaV_core/offlinePublisher:surenaV_core/robot_manager:surenaV_core/robot_teleop:surenaV_core/simulation/surenaV_description:surenaV_core/simulation/surenaV_gazebo:surenaV_core/surena_eth
+-DCATKIN_DEVEL_PREFIX=/home/mozayyan/dwa_ws/devel -DCMAKE_INSTALL_PREFIX=/home/mozayyan/dwa_ws/install -G Unix Makefiles

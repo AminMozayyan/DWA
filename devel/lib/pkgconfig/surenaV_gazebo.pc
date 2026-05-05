@@ -1,0 +1,8 @@
+prefix=/home/mozayyan/dwa_ws/devel
+
+Name: surenaV_gazebo
+Description: Description of surenaV_gazebo
+Version: 0.0.0
+Cflags: 
+Libs: -L${prefix}/lib 
+Requires: roscpp roslib rospy std_msgs geometry_msgs gait_planner

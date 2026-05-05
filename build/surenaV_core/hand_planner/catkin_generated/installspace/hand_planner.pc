@@ -1,0 +1,8 @@
+prefix=/home/mozayyan/dwa_ws/install
+
+Name: hand_planner
+Description: Description of hand_planner
+Version: 0.0.0
+Cflags: -I${prefix}/include
+Libs: -L${prefix}/lib -lhand_planner_lib
+Requires: roscpp std_msgs message_runtime std_srvs

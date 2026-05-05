@@ -1,0 +1,2 @@
+set(gait_planner_MESSAGE_FILES "")
+set(gait_planner_SERVICE_FILES "/home/mozayyan/dwa_ws/src/surenaV_core/gait_planner/srv/JntAngs.srv;/home/mozayyan/dwa_ws/src/surenaV_core/gait_planner/srv/getdata.srv;/home/mozayyan/dwa_ws/src/surenaV_core/gait_planner/srv/command.srv;/home/mozayyan/dwa_ws/src/surenaV_core/gait_planner/srv/Trajectory.srv;/home/mozayyan/dwa_ws/src/surenaV_core/gait_planner/srv/GeneralTraj.srv;/home/mozayyan/dwa_ws/src/surenaV_core/gait_planner/srv/KeyboardWalkSeq.srv")

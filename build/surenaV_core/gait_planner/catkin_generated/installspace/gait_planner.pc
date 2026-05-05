@@ -1,0 +1,8 @@
+prefix=/home/mozayyan/dwa_ws/install
+
+Name: gait_planner
+Description: Description of gait_planner
+Version: 0.0.0
+Cflags: -I${prefix}/include
+Libs: -L${prefix}/lib -lgait_planner_lib
+Requires: roscpp rospy std_msgs message_runtime

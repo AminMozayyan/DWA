@@ -1,0 +1,31 @@
+1. run the simulator in your desired world:
+
+roslaunch surenaV_gazebo turtlebot_factory_world.launch
+
+
+2. run the slam launch file:
+
+export TURTLEBOT3_MODEL=burger
+roslaunch turtlebot3_slam turtlebot3_slam.launch slam_methods:=gmapping
+
+
+3. move the robot in the workspace to make the map:
+
+3.1. By using keyboard_teleoperation:
+
+export TURTLEBOT3_MODEL=burger
+roslaunch turtlebot3_teleop turtlebot3_teleop_key.launch
+
+
+3.2. By using 2D Goal to the robot in the workspace to automatically move and map the workspace:
+
+roslaunch turtlebot3_navigation move_base.launch 
+
+3.2.1. and you can also run the exploration node every often, for the robot itself to move around and complete some grey areas (but cannot go very unseen places by itself and should use both 2D goal and exploration combined):
+
+roslaunch explore_lite explore.launch
+
+
+4. save the map:
+
+rosrun map_server map_saver -f my_map
